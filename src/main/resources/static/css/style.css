@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* ---------- Main Layout ---------- */
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 100px auto 0;
+    text-align: center;
+}
+
+/* ---------- Heading ---------- */
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: #60a5fa;
+}
+
+.container > p {
+    color: #94a3b8;
+    font-size: 17px;
+    margin-bottom: 38px;
+    line-height: 1.6;
+}
+
+/* ---------- Search Form ---------- */
+#searchForm {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    background: #172033;
+    color: #f8fafc;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchInput::placeholder {
+    color: #64748b;
+}
+
+#searchInput:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+/* ---------- Buttons ---------- */
+button {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: #3b82f6;
+    color: white;
+    padding: 16px 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#voiceButton {
+    min-width: 68px;
+    font-size: 20px;
+    padding: 14px 20px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Search Results ---------- */
+
+#searchResults {
+    margin: 42px auto 0;
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.result-card {
+    background: #111c30;
+    border: 1px solid #26364f;
+    border-radius: 14px;
+    padding: 21px 24px;
+    margin-bottom: 16px;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.result-card:hover {
+    background: #162238;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.result-card h3 {
+    color: #60a5fa;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.result-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.result-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.result-card a::after {
+    content: "↗";
+    font-size: 15px;
+}
+
+.result-card a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+}
+
+/* ---------- OCR Result Heading ---------- */
+
+#searchResults > h3 {
+    color: #60a5fa;
+    font-size: 21px;
+    margin: 24px 0 18px;
+}
+
+#searchResults > p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Pagination ---------- */
+#pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+    margin-bottom: 40px;
+}
+
+#pagination button {
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+#pagination button:disabled {
+    background: #263247;
+    color: #94a3b8;
+    cursor: not-allowed;
+    border-color: #334155;
+}
+
+#pagination span {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Camera button */
+#cameraButton {
+    min-width: 68px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: #3b82f6;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#cameraButton:hover {
+    background: #2563eb;
+}
+
+#cameraButton:active {
+    transform: scale(0.97);
+}
+
+
+/* ---------- Camera Modal ---------- */
+
+#cameraModal[hidden] {
+    display: none !important;
+}
+
+#cameraModal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+#cameraPreview {
+    width: min(90vw, 720px);
+    max-height: 70vh;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #000;
+    border: 1px solid #334155;
+    border-radius: 18px;
+}
+
+.camera-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.camera-actions button {
+    min-width: 120px;
+}
+
+/* ---------- Modern Search Box ---------- */
+
+#searchForm {
+    width: 100%;
+    display: block;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    padding: 6px 12px 6px 22px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 50px;
+    gap: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #172033;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+#searchInput::placeholder {
+    color: #64748b;
+}
+
+#searchInput:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.search-box button:hover {
+    background: #edf3ff;
+    color: #2563eb;
+}
+
+.search-box button svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
