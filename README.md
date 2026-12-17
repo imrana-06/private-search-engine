@@ -4,7 +4,7 @@ Private Search Engine is a web-based application that allows users to search for
 
 The application first searches for matching documents stored in a MySQL database. If there aren't enough relevant results, it uses SearXNG to retrieve additional results from external sources. These results are also saved in the database so they can be reused in future searches.
 
-It also includes an OCR feature that extracts text from uploaded images using Tesseract OCR. The extracted text is then used to search for relevant information.
+It also includes a camera-based OCR feature that captures images containing text and extracts the text using Tesseract OCR. The extracted text is then used to search for relevant information.
 
 ## Features
 
@@ -12,7 +12,7 @@ It also includes an OCR feature that extracts text from uploaded images using Te
 - **Local Search:** Find matching documents stored in the MySQL database.
 - **External Search:** Retrieve additional search results through SearXNG when local results are insufficient.
 - **Result Caching:** Save external search results in MySQL so they can be reused in future searches.
-- **OCR Search:** Upload an image and extract its text using Tesseract OCR to search for relevant information.
+- **Camera-Based OCR Search:** Capture an image containing text using the camera and extract its text using Tesseract OCR to perform a search.
 - **Pagination:** Browse search results across multiple pages.
 - **Duplicate Prevention:** Avoid storing duplicate documents when saving external search results.
 
@@ -151,5 +151,5 @@ To run the test suite, execute:
 2. The application searches for matching documents in the MySQL database.
 3. If fewer than three matching documents are found, it requests additional results from SearXNG.
 4. External results are saved in MySQL to avoid fetching the same results repeatedly.
-5. For OCR search, the application extracts text from an uploaded image using Tesseract and uses the extracted text to perform a search.
+5. For OCR search, the user captures an image containing text using the camera. Tesseract OCR extracts the text, which is then used to perform a search.
 
